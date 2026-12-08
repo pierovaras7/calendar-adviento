@@ -1,0 +1,50 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Un calendario de adviento con una sorpresa cada día." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --fondo-1: #1b0f2e;
+    --fondo-2: #3a1c3f;
+    --rojo: #c0392b;
+    --verde: #1e6b4a;
+    --dorado: #f5c96a;
+    --crema: #fff6e8;
+    --sombra: rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--crema);
+    background: radial-gradient(circle at top, var(--fondo-2), var(--fondo-1) 70%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+</style>
