@@ -21,13 +21,12 @@ const { title } = Astro.props;
 
 <style is:global>
   :root {
-    --fondo-1: #1b0f2e;
-    --fondo-2: #3a1c3f;
-    --rojo: #c0392b;
-    --verde: #1e6b4a;
-    --dorado: #f5c96a;
-    --crema: #fff6e8;
-    --sombra: rgba(0, 0, 0, 0.35);
+    --papel: #f8f5ef;
+    --tinta: #2b2622;
+    --suave: #8a8178;
+    --linea: #e4ddd2;
+    --acento: #a8503a;
+    --serif: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
   }
 
   * {
@@ -41,10 +40,11 @@ const { title } = Astro.props;
   }
 
   body {
-    font-family: 'Georgia', 'Times New Roman', serif;
-    color: var(--crema);
-    background: radial-gradient(circle at top, var(--fondo-2), var(--fondo-1) 70%);
-    background-attachment: fixed;
+    font-family: var(--serif);
+    font-weight: 400;
+    color: var(--tinta);
+    background: var(--papel);
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
   }
 </style>

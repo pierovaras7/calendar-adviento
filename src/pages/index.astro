@@ -3,175 +3,162 @@ import Layout from '../layouts/Layout.astro';
 import { dias } from '../data/dias';
 ---
 
-<Layout title="Calendario de Adviento 🎄">
+<Layout title="Calendario de Adviento">
   <main>
     <header>
+      <p class="kicker">Diciembre</p>
       <h1>Calendario de Adviento</h1>
-      <p class="subtitulo">Una sorpresa cada día hasta Navidad</p>
+      <span class="linea" aria-hidden="true"></span>
     </header>
 
-    <section class="grid" aria-label="Puertas del calendario">
+    <section class="grid" aria-label="Días del calendario">
       {
         dias.map((d) => (
           <button
-            class="puerta"
+            class="dia"
             type="button"
             data-dia={d.dia}
             data-emoji={d.emoji}
             data-titulo={d.titulo}
             data-mensaje={d.mensaje}
           >
-            <span class="numero">{d.dia}</span>
-            <span class="estado" aria-hidden="true" />
+            <span class="num">{String(d.dia).padStart(2, '0')}</span>
           </button>
         ))
       }
     </section>
-
-    <p class="pie">Hecho con cariño 💛</p>
   </main>
 
   <dialog id="modal" aria-labelledby="modal-titulo">
-    <button class="cerrar" type="button" aria-label="Cerrar">✕</button>
-    <div class="modal-emoji" id="modal-emoji" aria-hidden="true"></div>
+    <button class="cerrar" type="button" aria-label="Cerrar">×</button>
     <p class="modal-dia" id="modal-dia"></p>
+    <span class="modal-emoji" id="modal-emoji" aria-hidden="true"></span>
     <h2 id="modal-titulo"></h2>
+    <span class="linea" aria-hidden="true"></span>
     <p class="modal-mensaje" id="modal-mensaje"></p>
   </dialog>
-
-  <div id="nieve" aria-hidden="true"></div>
 </Layout>
 
 <style>
   main {
-    max-width: 880px;
+    max-width: 760px;
     margin: 0 auto;
-    padding: 2.5rem 1rem 3rem;
+    padding: 4rem 1.5rem 5rem;
   }
 
   header {
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .kicker {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--suave);
   }
 
   h1 {
-    font-size: clamp(2rem, 5vw, 3.2rem);
     margin: 0;
-    color: var(--dorado);
-    text-shadow: 0 2px 12px var(--sombra);
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    letter-spacing: 0.02em;
   }
 
-  .subtitulo {
-    margin: 0.5rem 0 0;
-    opacity: 0.85;
-    font-style: italic;
+  .linea {
+    display: block;
+    width: 48px;
+    height: 1px;
+    margin: 1.4rem auto 0;
+    background: var(--acento);
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem;
   }
 
-  .puerta {
+  .dia {
     position: relative;
     aspect-ratio: 1;
-    border: none;
-    border-radius: 14px;
-    cursor: pointer;
-    font: inherit;
-    color: var(--crema);
-    background: linear-gradient(145deg, var(--rojo), #8e2a1f);
-    box-shadow: 0 6px 14px var(--sombra);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: transparent;
+    border: 1px solid var(--linea);
+    border-radius: 2px;
+    font: inherit;
+    color: var(--tinta);
+    cursor: pointer;
+    transition: border-color 0.25s ease, background 0.25s ease;
   }
 
-  .puerta:nth-child(4n + 2) {
-    background: linear-gradient(145deg, var(--verde), #134a32);
+  .dia:hover:not(:disabled) {
+    border-color: var(--tinta);
   }
 
-  .puerta:nth-child(4n + 3) {
-    background: linear-gradient(145deg, #2c4a8a, #1a2d57);
-  }
-
-  .puerta:hover:not(:disabled) {
-    transform: translateY(-3px) scale(1.03);
-    box-shadow: 0 10px 20px var(--sombra);
-  }
-
-  .puerta:focus-visible {
-    outline: 3px solid var(--dorado);
+  .dia:focus-visible {
+    outline: 1px solid var(--acento);
     outline-offset: 3px;
   }
 
-  .numero {
-    font-size: clamp(1.6rem, 4vw, 2.4rem);
-    font-weight: bold;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  .num {
+    font-size: 1.35rem;
+    font-weight: 300;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.04em;
   }
 
-  /* Puerta bloqueada: aún no ha llegado el día */
-  .puerta:disabled {
-    cursor: not-allowed;
-    filter: grayscale(0.7) brightness(0.6);
-    opacity: 0.6;
+  /* Día aún no llegado */
+  .dia:disabled {
+    cursor: default;
+    color: #c4bcb1;
+    border-color: #ece6dc;
   }
 
-  /* Puerta ya abierta */
-  .puerta.abierta {
-    background: linear-gradient(145deg, #f0e0b0, var(--dorado));
-    color: #5b3a12;
-  }
-
-  .puerta.abierta .estado::before {
-    content: '✓';
+  /* Día ya abierto: un punto discreto */
+  .dia.abierto::after {
+    content: '';
     position: absolute;
-    top: 6px;
-    right: 10px;
-    font-size: 0.9rem;
-  }
-
-  .estado {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .pie {
-    text-align: center;
-    margin-top: 2.5rem;
-    opacity: 0.8;
+    bottom: 8px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--acento);
   }
 
   /* Modal */
   dialog {
-    border: none;
-    border-radius: 20px;
-    padding: 2rem 1.75rem 1.75rem;
-    max-width: min(90vw, 440px);
-    width: 100%;
-    background: var(--crema);
-    color: #3a1c1c;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    border: 1px solid var(--linea);
+    border-radius: 2px;
+    padding: 3rem 2.5rem 2.5rem;
+    width: min(88vw, 420px);
+    background: var(--papel);
+    color: var(--tinta);
+    box-shadow: 0 30px 60px -30px rgba(43, 38, 34, 0.25);
     text-align: center;
   }
 
   dialog::backdrop {
-    background: rgba(10, 4, 20, 0.7);
-    backdrop-filter: blur(3px);
+    background: rgba(248, 245, 239, 0.8);
+    backdrop-filter: blur(2px);
   }
 
   dialog[open] {
-    animation: aparecer 0.35s ease;
+    animation: aparecer 0.45s ease;
   }
 
   @keyframes aparecer {
     from {
       opacity: 0;
-      transform: translateY(20px) scale(0.96);
+      transform: translateY(8px);
     }
     to {
       opacity: 1;
@@ -181,85 +168,76 @@ import { dias } from '../data/dias';
 
   .cerrar {
     position: absolute;
-    top: 10px;
-    right: 14px;
+    top: 0.6rem;
+    right: 0.9rem;
     border: none;
     background: none;
-    font-size: 1.2rem;
-    cursor: pointer;
-    color: #7a4a4a;
-  }
-
-  .modal-emoji {
-    font-size: 3.5rem;
+    font: inherit;
+    font-size: 1.4rem;
     line-height: 1;
+    color: var(--suave);
+    cursor: pointer;
   }
 
   .modal-dia {
-    margin: 0.75rem 0 0;
+    margin: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
-    font-size: 0.8rem;
-    color: var(--rojo);
+    color: var(--suave);
+  }
+
+  .modal-emoji {
+    display: block;
+    margin-top: 0.8rem;
+    font-size: 1.8rem;
+    line-height: 1;
   }
 
   dialog h2 {
-    margin: 0.3rem 0 0.8rem;
+    margin: 0.9rem 0 0;
+    font-weight: 400;
     font-size: 1.6rem;
+    font-style: italic;
+  }
+
+  dialog .linea {
+    margin-top: 1.2rem;
   }
 
   .modal-mensaje {
-    line-height: 1.6;
+    margin: 1.2rem 0 0;
+    line-height: 1.7;
+    font-size: 1.1rem;
+    color: #4a423b;
     white-space: pre-line;
-    margin: 0;
   }
 
-  /* Nieve decorativa */
-  #nieve {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: -1;
-  }
-
-  #nieve span {
-    position: absolute;
-    top: -10px;
-    color: white;
-    opacity: 0.7;
-    animation: caer linear infinite;
-  }
-
-  @keyframes caer {
-    to {
-      transform: translateY(110vh);
+  @media (max-width: 480px) {
+    .grid {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
     }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #nieve span,
-    dialog[open] {
-      animation: none;
+    .num {
+      font-size: 1.1rem;
     }
   }
 </style>
 
 <script>
-  // Fecha actual en España (así se desbloquea cada día a las 00:00 hora local).
-  const ahora = new Date();
-  const fechaEspaña = new Intl.DateTimeFormat('es-ES', {
+  // Fecha actual en España: cada día se desbloquea a las 00:00 hora de Madrid.
+  const partes = new Intl.DateTimeFormat('es-ES', {
     timeZone: 'Europe/Madrid',
     day: 'numeric',
     month: 'numeric',
-  }).formatToParts(ahora);
-  const mes = Number(fechaEspaña.find((p) => p.type === 'month')?.value);
-  const diaHoy = Number(fechaEspaña.find((p) => p.type === 'day')?.value);
+  }).formatToParts(new Date());
+  const mes = Number(partes.find((p) => p.type === 'month')?.value);
+  const diaHoy = Number(partes.find((p) => p.type === 'day')?.value);
 
-  // Para probar: añade ?preview a la URL para abrir todas las puertas.
+  // Para probar: añade ?preview a la URL para abrir todos los días.
   const preview = new URLSearchParams(location.search).has('preview');
-  const clave = 'adviento-abiertas';
-  const abiertas: number[] = JSON.parse(localStorage.getItem(clave) ?? '[]');
+  const clave = 'adviento-abiertos';
+  const abiertos: number[] = JSON.parse(localStorage.getItem(clave) ?? '[]');
 
   const modal = document.getElementById('modal') as HTMLDialogElement;
   const modalEmoji = document.getElementById('modal-emoji')!;
@@ -267,33 +245,30 @@ import { dias } from '../data/dias';
   const modalTitulo = document.getElementById('modal-titulo')!;
   const modalMensaje = document.getElementById('modal-mensaje')!;
 
-  const puertas = document.querySelectorAll<HTMLButtonElement>('.puerta');
-
-  puertas.forEach((puerta) => {
-    const dia = Number(puerta.dataset.dia);
+  document.querySelectorAll<HTMLButtonElement>('.dia').forEach((boton) => {
+    const dia = Number(boton.dataset.dia);
     const disponible = preview || (mes === 12 && diaHoy >= dia);
 
     if (!disponible) {
-      puerta.disabled = true;
-      puerta.title = `Se abre el ${dia} de diciembre`;
+      boton.disabled = true;
+      boton.title = `Se abre el ${dia} de diciembre`;
     }
 
-    if (abiertas.includes(dia)) {
-      puerta.classList.add('abierta');
+    if (abiertos.includes(dia)) {
+      boton.classList.add('abierto');
     }
 
-    puerta.addEventListener('click', () => {
-      if (!abiertas.includes(dia)) {
-        abiertas.push(dia);
-        localStorage.setItem(clave, JSON.stringify(abiertas));
-        puerta.classList.add('abierta');
-        lanzarConfeti(puerta);
+    boton.addEventListener('click', () => {
+      if (!abiertos.includes(dia)) {
+        abiertos.push(dia);
+        localStorage.setItem(clave, JSON.stringify(abiertos));
+        boton.classList.add('abierto');
       }
 
-      modalEmoji.textContent = puerta.dataset.emoji ?? '';
       modalDia.textContent = `Día ${dia}`;
-      modalTitulo.textContent = puerta.dataset.titulo ?? '';
-      modalMensaje.textContent = puerta.dataset.mensaje ?? '';
+      modalEmoji.textContent = boton.dataset.emoji ?? '';
+      modalTitulo.textContent = boton.dataset.titulo ?? '';
+      modalMensaje.textContent = boton.dataset.mensaje ?? '';
       modal.showModal();
     });
   });
@@ -302,38 +277,4 @@ import { dias } from '../data/dias';
   modal.addEventListener('click', (e) => {
     if (e.target === modal) modal.close();
   });
-
-  // Pequeño efecto de confeti al abrir una puerta por primera vez.
-  function lanzarConfeti(origen: HTMLElement) {
-    const rect = origen.getBoundingClientRect();
-    const colores = ['#f5c96a', '#c0392b', '#1e6b4a', '#ffffff'];
-    for (let i = 0; i < 18; i++) {
-      const pieza = document.createElement('span');
-      pieza.textContent = '✦';
-      pieza.style.cssText = `
-        position:fixed;left:${rect.left + rect.width / 2}px;top:${rect.top + rect.height / 2}px;
-        color:${colores[i % colores.length]};font-size:14px;pointer-events:none;z-index:10;
-        transition:transform 0.9s ease-out, opacity 0.9s ease-out;`;
-      document.body.appendChild(pieza);
-      const angulo = (Math.PI * 2 * i) / 18;
-      const distancia = 60 + Math.random() * 60;
-      requestAnimationFrame(() => {
-        pieza.style.transform = `translate(${Math.cos(angulo) * distancia}px, ${Math.sin(angulo) * distancia}px)`;
-        pieza.style.opacity = '0';
-      });
-      setTimeout(() => pieza.remove(), 1000);
-    }
-  }
-
-  // Copos de nieve.
-  const contenedorNieve = document.getElementById('nieve')!;
-  for (let i = 0; i < 40; i++) {
-    const copo = document.createElement('span');
-    copo.textContent = '❄';
-    copo.style.left = `${Math.random() * 100}%`;
-    copo.style.fontSize = `${8 + Math.random() * 12}px`;
-    copo.style.animationDuration = `${8 + Math.random() * 12}s`;
-    copo.style.animationDelay = `${-Math.random() * 15}s`;
-    contenedorNieve.appendChild(copo);
-  }
 </script>

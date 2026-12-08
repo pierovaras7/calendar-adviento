@@ -35,5 +35,6 @@ export const dias: Dia[] = [
   { dia: 21, emoji: '🌅', titulo: 'Solsticio', mensaje: 'Hoy es la noche más larga del año, pero siempre que estés conmigo se me hace corta.' },
   { dia: 22, emoji: '🥂', titulo: 'Brindis', mensaje: 'Por lo que hemos vivido y por lo que nos queda por vivir. Salud, mi amor.' },
   { dia: 23, emoji: '💌', titulo: 'Una carta', mensaje: 'Gracias por ser tú. Gracias por elegirme cada día. Eres lo más bonito que tengo.' },
-  { dia: 24, emoji: '💝', titulo: 'Nochebuena', mensaje: 'Feliz Navidad, mi amor. Eres mi regalo favorito y ojalá este año sea el primero de muchos juntos.' },
+  { dia: 24, emoji: '🕊️', titulo: 'Nochebuena', mensaje: 'Esta noche quiero estar contigo. Eres mi mejor regalo y ojalá este sea el primero de muchos juntos.' },
+  { dia: 25, emoji: '💝', titulo: 'Feliz Navidad', mensaje: 'Feliz Navidad, mi amor. Gracias por este año y por todo lo que viene. Te quiero.' },
 ];
